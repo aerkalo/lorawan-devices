@@ -1,0 +1,46 @@
+uplinkDecoder:
+  fileName: decoder_edoctor_v1.js
+  examples:
+    - description: Vital Signs Uplink
+      input:
+        fPort: 11
+        bytes: [0x46, 0x8B, 0xBE, 0xF1, 0x49, 0x0E, 0x7B, 0xD0, 0x8E]
+      output:
+        data:
+          raw: '46 8B BE F1 49 0E 7B D0 8E'
+          fPort: 11
+          remaining_battery_capacity: 70
+          reporting_mode: Enhanced Reporting Mode
+          battery_saving_mode: Not in battery saving mode
+          st1: 37.55
+          st2: 37.65
+          pr: 73
+          rr: 14
+          ce: 6.15
+          af1: Activity detected
+          position: 80
+          af2: 1.42
+        errors: []
+        warnings: []
+
+downlinkEncoder:
+  fileName: encoder_edoctor_v1.js
+  examples:
+    - description: Set Normal Report Period
+      input:
+        data:
+          periodic_tx_config:
+            normal_report_period:
+              write: 5
+      output:
+        bytes: [160, 5]
+        fPort: 100
+    - description: Read Normal Report Period
+      input:
+        data:
+          periodic_tx_config:
+            normal_report_period:
+              read: true
+      output:
+        bytes: [32]
+        fPort: 100
